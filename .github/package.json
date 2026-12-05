@@ -5,7 +5,6 @@
     "test": "playwright test"
   },
   "devDependencies": {
-    "@playwright/test": "1.65.1",
-    "npm": "12.2.3"
+    "@playwright/test": "1.65.1"
   }
 }

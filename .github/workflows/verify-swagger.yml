@@ -186,14 +186,6 @@ jobs:
         with:
           node-version-file: .node-version
           check-latest: true
-      - name: npm-Version aus der Projektkonfiguration verwenden
-        working-directory: .github
-        run: |
-          set -euo pipefail
-          version=$(node -p "require('./package.json').devDependencies.npm")
-          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
-          npm install --global --prefix "$RUNNER_TEMP/npm" --ignore-scripts --min-release-age=7 "npm@$version"
-          printf '%s\n' "$RUNNER_TEMP/npm/bin" >> "$GITHUB_PATH"
       - name: Statische API-Dokumentation im Browser prüfen
         working-directory: .github
         run: |
